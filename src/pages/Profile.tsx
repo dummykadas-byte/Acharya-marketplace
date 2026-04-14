@@ -16,7 +16,7 @@ export default function Profile() {
   const [showStickyBar, setShowStickyBar] = useState(false);
   const [showReelViewer, setShowReelViewer] = useState(false);
   const [activeAboutTab, setActiveAboutTab] = useState<'story' | 'process' | 'tools' | 'clientExperience'>('story');
-  const [activeProfileTab, setActiveProfileTab] = useState<'gigs' | 'requests'>('gigs');
+  const [activeProfileTab, setActiveProfileTab] = useState<'gigs' | 'requests' | 'collaborations'>('gigs');
   const [expandedMilestone, setExpandedMilestone] = useState<number | null>(null);
   const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
   const [hoveredGig, setHoveredGig] = useState<string | null>(null);
@@ -106,6 +106,10 @@ export default function Profile() {
       { id: 'r1', title: 'Need a cinematic trailer for an indie game', status: 'In Discussion', responses: 12, lastActivity: '2 hours ago' },
       { id: 'r4', title: 'Logo animation for YouTube intro', status: 'Open', responses: 3, lastActivity: '1 day ago' },
       { id: 'r5', title: 'Podcast audio cleanup', status: 'Closed', responses: 8, lastActivity: '1 week ago' }
+    ],
+    myCollaborations: [
+      { id: 'c1', title: 'Building a 2D Indie Metroidvania', status: 'Ongoing', role: 'Lead Developer', participants: 3, lastActive: '1 day ago' },
+      { id: 'c3', title: 'Hackathon Team: AI Video Generator', status: 'Posted', role: 'Creator', participants: 5, lastActive: '2 hours ago' }
     ]
   };
 
@@ -282,21 +286,28 @@ export default function Profile() {
               </div>
             </section>
 
-            {/* Tabs for Gigs vs Requests */}
-            <div className="flex gap-6 border-b border-slate-800 mb-6">
+            {/* Tabs for Gigs vs Requests vs Collaborations */}
+            <div className="flex gap-6 border-b border-slate-800 mb-6 overflow-x-auto custom-scrollbar">
               <button 
                 onClick={() => setActiveProfileTab('gigs')}
-                className={`pb-3 text-lg font-semibold transition-colors relative ${activeProfileTab === 'gigs' ? 'text-white' : 'text-slate-500 hover:text-slate-300'}`}
+                className={`pb-3 text-lg font-semibold transition-colors relative whitespace-nowrap ${activeProfileTab === 'gigs' ? 'text-white' : 'text-slate-500 hover:text-slate-300'}`}
               >
                 <span className="flex items-center gap-2"><Briefcase size={20} className={activeProfileTab === 'gigs' ? 'text-blue-400' : ''} /> My Gigs</span>
                 {activeProfileTab === 'gigs' && <motion.div layoutId="profileTab" className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-500" />}
               </button>
               <button 
                 onClick={() => setActiveProfileTab('requests')}
-                className={`pb-3 text-lg font-semibold transition-colors relative ${activeProfileTab === 'requests' ? 'text-white' : 'text-slate-500 hover:text-slate-300'}`}
+                className={`pb-3 text-lg font-semibold transition-colors relative whitespace-nowrap ${activeProfileTab === 'requests' ? 'text-white' : 'text-slate-500 hover:text-slate-300'}`}
               >
                 <span className="flex items-center gap-2"><FileText size={20} className={activeProfileTab === 'requests' ? 'text-purple-400' : ''} /> My Posted Requests</span>
                 {activeProfileTab === 'requests' && <motion.div layoutId="profileTab" className="absolute bottom-0 left-0 right-0 h-0.5 bg-purple-500" />}
+              </button>
+              <button 
+                onClick={() => setActiveProfileTab('collaborations')}
+                className={`pb-3 text-lg font-semibold transition-colors relative whitespace-nowrap ${activeProfileTab === 'collaborations' ? 'text-white' : 'text-slate-500 hover:text-slate-300'}`}
+              >
+                <span className="flex items-center gap-2"><Users size={20} className={activeProfileTab === 'collaborations' ? 'text-orange-400' : ''} /> My Collaborations</span>
+                {activeProfileTab === 'collaborations' && <motion.div layoutId="profileTab" className="absolute bottom-0 left-0 right-0 h-0.5 bg-orange-500" />}
               </button>
             </div>
 
@@ -397,6 +408,46 @@ export default function Profile() {
                   <Link to="/requests">
                     <Button variant="glass" className="w-full py-3 border-dashed border-slate-700 hover:border-purple-500/50 text-slate-400 hover:text-purple-400">
                       + Post a New Request
+                    </Button>
+                  </Link>
+                </div>
+              </motion.section>
+            )}
+
+            {/* My Collaborations */}
+            {activeProfileTab === 'collaborations' && (
+              <motion.section 
+                initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+                className="space-y-4"
+              >
+                {profile.myCollaborations.map(collab => (
+                  <Link key={collab.id} to={`/collaboration/${collab.id}`} className="block">
+                    <div className="glass-panel p-5 rounded-xl hover:border-orange-500/30 transition-colors group">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-3">
+                        <h4 className="font-bold text-white group-hover:text-orange-400 transition-colors">{collab.title}</h4>
+                        <span className={`px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider shrink-0 w-fit ${
+                          collab.status === 'Ongoing' ? 'bg-green-500/20 text-green-400 border border-green-500/30' : 
+                          collab.status === 'Posted' ? 'bg-blue-500/20 text-blue-400 border border-blue-500/30' :
+                          'bg-slate-500/20 text-slate-400 border border-slate-500/30'
+                        }`}>
+                          {collab.status}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-6 text-sm text-slate-400">
+                        <span className="flex items-center gap-1.5">
+                          <Users size={14} className="text-slate-500" /> {collab.participants} Participants
+                        </span>
+                        <span className="flex items-center gap-1.5">
+                          <Clock size={14} className="text-slate-500" /> Last active {collab.lastActive}
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+                <div className="pt-4">
+                  <Link to="/collaborations">
+                    <Button variant="glass" className="w-full py-3 border-dashed border-slate-700 hover:border-orange-500/50 text-slate-400 hover:text-orange-400">
+                      + Start a New Collaboration
                     </Button>
                   </Link>
                 </div>

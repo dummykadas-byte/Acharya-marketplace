@@ -116,7 +116,7 @@ export default function Requests() {
                 
                 {/* Main Content */}
                 <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-3">
+                  <div className="flex flex-wrap items-center gap-3 mb-3">
                     <span className={`px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider ${
                       req.status === 'Open' ? 'bg-green-500/20 text-green-400 border border-green-500/30' : 
                       'bg-yellow-500/20 text-yellow-400 border border-yellow-500/30'
@@ -125,21 +125,21 @@ export default function Requests() {
                     </span>
                     {req.urgency === 'High' && (
                       <span className="flex items-center gap-1 text-[10px] font-bold text-red-400 uppercase tracking-wider bg-red-500/10 px-2.5 py-1 rounded border border-red-500/20">
-                        <div className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" /> Urgent
+                        <div className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse shrink-0" /> Urgent
                       </span>
                     )}
                     {req.matchScore >= 90 && (
                       <span className="flex items-center gap-1 text-[10px] font-bold text-purple-400 uppercase tracking-wider bg-purple-500/10 px-2.5 py-1 rounded border border-purple-500/20">
-                        <Sparkles size={10} /> Highly Relevant
+                        <Sparkles size={10} className="shrink-0" /> Highly Relevant
                       </span>
                     )}
-                    <span className="text-xs text-slate-400 font-medium ml-auto flex items-center gap-1">
-                      <Sparkles size={14} className="text-blue-400" /> {req.matchScore}% Match
+                    <span className="text-xs text-slate-400 font-medium sm:ml-auto flex items-center gap-1">
+                      <Sparkles size={14} className="text-blue-400 shrink-0" /> {req.matchScore}% Match
                     </span>
                   </div>
                   
                   <Link to={`/request/${req.id}`}>
-                    <h3 className="text-xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">{req.title}</h3>
+                    <h3 className="text-xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors break-words">{req.title}</h3>
                   </Link>
                   <p className="text-sm text-slate-300 mb-4 line-clamp-2">{req.description}</p>
                   

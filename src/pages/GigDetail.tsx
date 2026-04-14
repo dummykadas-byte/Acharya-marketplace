@@ -42,11 +42,22 @@ const AccordionItem = ({ title, children, isOpen, onClick }: AccordionItemProps)
   </div>
 );
 
+interface PortfolioItem {
+  id: number;
+  type: string;
+  url: string;
+  client: string;
+  goal: string;
+  result: string;
+  breakdown: string;
+  tools: string[];
+}
+
 export default function GigDetail() {
   const { id } = useParams();
   const [activeTier, setActiveTier] = useState<PricingTier>('standard');
   const [expandedSection, setExpandedSection] = useState<string | null>('process');
-  const [selectedPortfolio, setSelectedPortfolio] = useState<any | null>(null);
+  const [selectedPortfolio, setSelectedPortfolio] = useState<PortfolioItem | null>(null);
   const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
 
   const gig = {
@@ -160,7 +171,7 @@ export default function GigDetail() {
     >
       {/* Header & Live Activity */}
       <div className="mb-8">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4">{gig.title}</h1>
+        <h1 className="text-3xl md:text-4xl font-bold mb-4 break-words">{gig.title}</h1>
         <div className="flex flex-wrap items-center gap-4 text-sm">
           <Link to={`/profile/${gig.creator.id}`} className="flex items-center gap-2 hover:text-blue-400 transition-colors">
             <img src={gig.creator.avatar} alt={gig.creator.name} className="w-10 h-10 rounded-full border border-slate-700" referrerPolicy="no-referrer" />

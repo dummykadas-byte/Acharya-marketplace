@@ -1,7 +1,7 @@
 import React, { useState, MouseEvent } from 'react';
 import { motion } from 'motion/react';
 
-export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onAnimationStart' | 'onDragStart' | 'onDragEnd' | 'onDrag'> {
   variant?: 'primary' | 'secondary' | 'glass';
   children: React.ReactNode;
   className?: string;

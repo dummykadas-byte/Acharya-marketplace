@@ -36,6 +36,9 @@ export default function Navbar({ onJoinClick }: NavbarProps) {
           <Link to="/requests" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">
             Opportunities
           </Link>
+          <Link to="/collaborations" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">
+            Collaborations
+          </Link>
           <button 
             onClick={onJoinClick}
             className="text-sm font-medium text-slate-300 hover:text-white transition-colors"
@@ -112,12 +115,12 @@ export default function Navbar({ onJoinClick }: NavbarProps) {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden overflow-hidden mt-4 border-t border-slate-700/50 pt-4"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            className="md:hidden absolute top-full left-0 w-full glass-panel border-b border-white/5 shadow-2xl"
           >
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-4 p-6">
               <Link 
                 to="/" 
                 className="text-sm font-medium text-slate-300 hover:text-white transition-colors px-2 py-1"
@@ -131,6 +134,13 @@ export default function Navbar({ onJoinClick }: NavbarProps) {
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 Opportunities
+              </Link>
+              <Link 
+                to="/collaborations" 
+                className="text-sm font-medium text-slate-300 hover:text-white transition-colors px-2 py-1"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Collaborations
               </Link>
               <button 
                 onClick={() => {
